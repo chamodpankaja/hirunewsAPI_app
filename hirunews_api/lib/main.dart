@@ -1,23 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:hirunews_api/Screens/Home/home.dart';
 import 'package:hirunews_api/Screens/spalsh_screen.dart';
+import 'package:hirunews_api/provider/news_provider.dart';
+import 'package:provider/provider.dart';
+
 
 void main() {
-  runApp(const HiruNewsAPI());
+  runApp(const MyApp());
 }
 
-class HiruNewsAPI extends StatefulWidget {
-  const HiruNewsAPI({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
-  @override
-  State<HiruNewsAPI> createState() => _HiruNewsAPIState();
-}
-
-class _HiruNewsAPIState extends State<HiruNewsAPI> {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: SplashScreen(),
+    return ChangeNotifierProvider(
+      create: (_) => NewsProvider()..fetchLatestNews(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Hiru News',
+        theme: ThemeData(primarySwatch: Colors.red),
+        home: SplashScreen(),
+      ),
     );
   }
 }

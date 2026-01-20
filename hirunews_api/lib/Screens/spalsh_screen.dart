@@ -16,7 +16,7 @@ class _SplashScreenState extends State<SplashScreen>
   void _navigateToNext() {
     Future.delayed(Duration(seconds: 3), () {
       Navigator.pushReplacement(
-          context, MaterialPageRoute(builder: (context) => Home()));
+          context, MaterialPageRoute(builder: (context) => HomeScreen()));
     });
   }
 
